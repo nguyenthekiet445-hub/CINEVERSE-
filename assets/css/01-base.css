@@ -1,0 +1,372 @@
+/* ==================================================
+   Token, reset và thành phần cơ bản
+   ================================================== */
+
+/* 1. Biến dùng chung */
+:root {
+  --bg: #f7f8fc;
+  --surface: #ffffff;
+  --surface-alt: #f0f1f8;
+
+  --text: #24283e;
+  --muted: #7c8093;
+
+  --primary: #7055ed;
+  --primary-dark: #5b40d3;
+
+  --line: #e9eaf2;
+  --mint: #dff6ed;
+  --peach: #fff0e7;
+  --lavender: #eee9ff;
+  --gold: #7055ed;
+  --ink: #24283e;
+  --panel: #fff;
+  --green: #168465;
+
+  --radius: 22px;
+  --shadow: 0 12px 42px #31335508;
+  --ease: cubic-bezier(.22, .68, .2, 1.01);
+}
+
+/* 2. Thiết lập mặc định */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.65 'Segoe UI', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  outline-offset: 4px;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+svg {
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+/* 3. Tiêu đề và văn bản */
+h1,
+h2,
+h3,
+h4,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 44px;
+  letter-spacing: -1.6px;
+}
+
+h2 {
+  font-size: 30px;
+  letter-spacing: -.8px;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -.2px;
+}
+
+small,
+.muted {
+  color: var(--muted);
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 22px 0;
+}
+
+/* 4. Nút bấm */
+button,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  padding: 11px 18px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+
+  background: white;
+  color: var(--text);
+
+  font-size: 13px;
+  font-weight: 600;
+
+  transition:
+    background .25s,
+    transform .25s var(--ease),
+    box-shadow .25s,
+    border-color .25s;
+}
+
+button:hover,
+.button:hover {
+  border-color: #b6a7f3;
+  background: #f6f3ff;
+  transform: translateY(-2px);
+}
+
+button:active,
+.button:active {
+  transform: translateY(0);
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: default;
+  transform: none;
+}
+
+.primary {
+  color: white;
+  background: var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 5px 13px #7055ed17;
+}
+
+.primary:hover {
+  color: white;
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+  box-shadow: 0 9px 22px #7055ed25;
+}
+
+.ghost {
+  background: transparent;
+}
+
+.danger {
+  color: #c45663;
+}
+
+/* 5. Liên kết */
+.link,
+.text-link {
+  color: var(--primary);
+}
+
+.text-link {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.text-link:hover {
+  color: var(--primary-dark);
+}
+
+/* 6. Biểu mẫu */
+input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+
+  color: var(--text);
+  background: #fafbff;
+
+  border: 1px solid #e1e3ee;
+  padding: 12px 14px;
+  border-radius: 10px;
+
+  font-size: 13px;
+
+  transition:
+    border-color .2s,
+    box-shadow .2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #a18bf0;
+  box-shadow: 0 0 0 3px #7055ed0e;
+  outline: 0;
+}
+
+input[type=checkbox],
+input[type=radio] {
+  display: inline-block;
+  width: auto;
+  accent-color: var(--primary);
+}
+
+label {
+  display: block;
+  color: #73798d;
+  font-size: 12px;
+  margin: 13px 0 7px;
+}
+
+/* 7. Bố cục dùng chung */
+.container {
+  width: 100%;
+  max-width: 1296px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+main {
+  min-height: 65vh;
+}
+
+.inline {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+
+/* 8. Nhãn và thẻ nhỏ */
+.eyebrow {
+  display: inline-block;
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 1.7px;
+}
+
+.badge,
+.tiny-pill {
+  display: inline-flex;
+  font-size: 11px;
+  border: 1px solid #ded8f4;
+  border-radius: 7px;
+  padding: 4px 7px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.tiny-pill {
+  padding: 5px 9px;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+/* 9. Khu vực nội dung và tiêu đề trang */
+.section {
+  padding: 38px 0;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 25px;
+  align-items: flex-end;
+  margin: 0 0 24px;
+}
+
+.section-head h2 {
+  margin: 8px 0 0;
+}
+
+.page-title {
+  padding: 42px 0 28px;
+}
+
+.page-title h1 {
+  margin: 9px 0 13px;
+  font-size: 36px;
+}
+
+.page-title p {
+  font-size: 13px;
+  margin-bottom: 0;
+}
+
+/* 10. Trạng thái không có dữ liệu */
+.empty {
+  padding: 55px 25px;
+  text-align: center;
+  color: var(--muted);
+  grid-column: 1/-1;
+}
+
+.empty h1,
+.empty h3 {
+  color: var(--text);
+}
+
+.empty-mini {
+  padding: 15px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* 11. Thông báo */
+.notice {
+  margin: 20px 0;
+  background: #f3f0ff;
+  border: 1px solid #e6dffb;
+  border-radius: 11px;
+  color: #8980a1;
+  padding: 13px 17px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.notice strong {
+  color: var(--primary);
+  font-size: 18px;
+  letter-spacing: 3px;
+}

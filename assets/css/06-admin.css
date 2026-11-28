@@ -1,0 +1,404 @@
+/* ==================================================
+   Giao diện quản trị
+   ================================================== */
+
+/* 1. Bố cục tổng thể */
+.admin-shell {
+  display: grid;
+  grid-template-columns: 231px minmax(0, 1fr);
+  min-height: 100vh;
+  background: #f8f9fc;
+}
+
+/* 2. Thanh menu bên trái */
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 31px 22px;
+  background: white;
+  border-right: 1px solid var(--line);
+}
+
+.sidebar .logo {
+  font-size: 18px;
+}
+
+.sidebar > .logo {
+  margin-bottom: 20px;
+}
+
+.sidebar > small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #b9adca;
+  margin: 28px 13px 0;
+}
+
+.sidebar nav {
+  display: grid;
+  gap: 9px;
+  margin: 24px 0 39px;
+}
+
+.sidebar nav a {
+  font-size: 11px;
+  color: #aaa2b8;
+  padding: 12px 13px;
+  border-radius: 10px;
+
+  transition:
+    background .2s,
+    transform .2s;
+}
+
+.sidebar nav a.active {
+  color: #a082c4;
+  background: #f2eafa;
+  font-weight: 600;
+}
+
+.sidebar nav a:hover {
+  color: #9373b8;
+  background: #faf5ff;
+  transform: translateX(3px);
+}
+
+.sidebar > .button,
+.sidebar button {
+  font-size: 10px;
+  padding: 10px 12px;
+}
+
+.sidebar > p {
+  font-size: 10px;
+  line-height: 1.9;
+  color: #c0b4ce;
+}
+
+.sidebar > p.muted {
+  font-size: 10px !important;
+}
+
+/* 3. Khu vực nội dung chính */
+.admin-main {
+  padding: 30px 37px;
+  min-width: 0;
+}
+
+/* 4. Thanh đầu trang quản trị */
+.admin-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 24px;
+  margin-bottom: 28px;
+}
+
+.admin-top h1 {
+  font-size: 29px !important;
+  font-weight: 650;
+  letter-spacing: -.7px;
+}
+
+.admin-top > div:last-child {
+  font-size: 11px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 10px 16px;
+  color: #9d8db0;
+}
+
+.admin-top > div:last-child small {
+  font-size: 10px;
+  color: #b8abc7;
+}
+
+.admin-main > .section-head {
+  align-items: center;
+}
+
+.admin-main > .section-head h2 {
+  font-size: 25px;
+}
+
+.admin-main > .section-head p {
+  font-size: 12px;
+}
+
+.admin-main > .section-head button {
+  font-size: 11px;
+}
+
+/* 5. Các thẻ thống kê */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 19px;
+  margin: 25px 0 28px;
+}
+
+.stat {
+  padding: 23px;
+  position: relative;
+  overflow: hidden;
+  background: white;
+  border: 1px solid #ebe5f1;
+}
+
+.stat:after {
+  content: '';
+  position: absolute;
+  width: 41px;
+  height: 4px;
+  left: 23px;
+  bottom: 0;
+  border-radius: 3px;
+  background: #c3a9dc;
+}
+
+.stat:nth-child(2):after {
+  background: #aecadf;
+}
+
+.stat:nth-child(3):after {
+  background: #ddb6cf;
+}
+
+.stat:nth-child(4):after {
+  background: #b7d3bd;
+}
+
+.stat > span {
+  font-size: 11px;
+  color: #afa0bd;
+}
+
+.stat strong {
+  display: block;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -.5px;
+  line-height: 1.3;
+  margin: 11px 0 9px;
+  color: #9984b2;
+}
+
+.stat small {
+  font-size: 10px;
+  color: #c3b4cf;
+}
+
+/* 6. Bố cục hai cột và khung nội dung */
+.two {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 24px;
+}
+
+.admin-main .panel {
+  padding: 25px;
+  border-radius: 17px;
+}
+
+.admin-main .panel h3 {
+  font-size: 16px;
+}
+
+.admin-main .section-head h3 {
+  margin: 0;
+}
+
+/* 7. Biểu đồ */
+.chart {
+  height: 241px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 13px;
+
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0,
+    transparent 46px,
+    #f0ebf5 47px,
+    transparent 48px
+  );
+
+  padding-top: 23px;
+}
+
+.bar-wrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  flex: 1;
+}
+
+.bar {
+  width: 50%;
+  max-width: 42px;
+  min-height: 2px;
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(#c9b4e2, #b7a1d1);
+  box-shadow: 0 0 15px #cbb7e310;
+}
+
+.bar-wrap small {
+  font-size: 10px;
+  color: #bfb0cf;
+}
+
+/* 8. Các dòng nội dung dạng combo */
+.admin-main .combo {
+  font-size: 11px;
+  gap: 15px;
+}
+
+.admin-main .combo .muted {
+  font-size: 10px;
+}
+
+.admin-main .combo strong {
+  font-size: 12px;
+  color: #ba9fd3;
+}
+
+.admin-main .combo > span {
+  font-size: 12px;
+  color: #c6b1da;
+}
+
+/* 9. Thanh công cụ */
+.toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.toolbar input {
+  max-width: 350px;
+  background: white;
+}
+
+.toolbar select {
+  max-width: 220px;
+  background: white;
+}
+
+.toolbar button {
+  font-size: 11px;
+}
+
+.toolbar label {
+  font-size: 11px;
+}
+
+.toolbar label input {
+  margin-top: 6px;
+}
+
+/* 10. Bảng dữ liệu */
+.table-wrap {
+  overflow: auto;
+  border-radius: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+th,
+td {
+  padding: 16px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  background: #faf7fe;
+  font-weight: 550;
+  font-size: 10px;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  color: #b2a1c6;
+}
+
+td {
+  font-size: 11px;
+  color: #aaa0b9;
+}
+
+td b {
+  font-weight: 600;
+  color: #9d8cab;
+}
+
+td small {
+  font-size: 10px;
+  color: #c0b2cd;
+}
+
+td img {
+  display: inline-block;
+  width: 34px;
+  height: 48px;
+  vertical-align: middle;
+  object-fit: cover;
+  border-radius: 5px;
+  margin-right: 11px;
+}
+
+td button {
+  font-size: 10px;
+  padding: 5px 9px;
+  margin-right: 5px;
+  border-radius: 7px;
+}
+
+tbody tr:hover {
+  background: #fdfaff;
+}
+
+.admin-main td select {
+  font-size: 11px;
+  padding: 7px;
+}
+
+.admin-main .notice {
+  font-size: 11px;
+}
+
+/* 11. Bộ lọc và form thêm suất chiếu */
+#schedule-filter {
+  grid-template-columns: 1.1fr 1.3fr 1fr;
+}
+
+#schedule-filter label {
+  margin: 0;
+  font-size: 10px;
+}
+
+#schedule-filter label select {
+  margin-top: 7px;
+}
+
+#schedule-add label {
+  font-size: 11px;
+}
+
+#schedule-add label input {
+  margin-top: 6px;
+}

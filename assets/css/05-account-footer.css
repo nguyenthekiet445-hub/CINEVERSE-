@@ -1,0 +1,412 @@
+/* ==================================================
+   Form, tài khoản, modal và footer
+   ================================================== */
+
+/* 1. Form đăng nhập và đăng ký */
+.auth {
+  position: relative;
+  max-width: 490px;
+  margin: 46px auto;
+  padding: 36px 39px;
+  background: white;
+  border-color: #e7e1f1;
+  box-shadow: 0 25px 65px #8c7fa20b;
+}
+
+.auth:before {
+  content: '';
+  position: absolute;
+  height: 9px;
+  width: 57px;
+  background: #c5b2df;
+  border-radius: 0 0 8px 8px;
+  top: 0;
+  right: 36px;
+}
+
+.auth h1 {
+  font-size: 29px;
+  font-weight: 650;
+}
+
+.auth > .muted {
+  font-size: 12px;
+}
+
+.auth .primary {
+  width: 100%;
+  margin-top: 20px;
+  padding: 13px;
+}
+
+.auth .notice {
+  font-size: 10px;
+  color: #aca0bf;
+  line-height: 1.9;
+  background: #faf6fe;
+}
+
+.auth label {
+  font-size: 12px;
+}
+
+.auth > p {
+  text-align: center;
+  font-size: 12px;
+}
+
+.auth #form-error {
+  font-size: 12px;
+  margin: 10px 0 0;
+}
+
+/* 2. Ô mật khẩu và nút hiện/ẩn */
+.password-wrap {
+  display: block;
+  position: relative;
+}
+
+.password-wrap input {
+  padding-right: 62px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+
+  padding: 5px 7px;
+  background: transparent;
+  border: 0;
+
+  font-size: 10px;
+  color: #b2a1c7;
+  font-weight: 500;
+}
+
+.password-toggle:hover {
+  transform: translateY(-50%);
+  background: #f3edf9;
+}
+
+/* 3. Hồ sơ cá nhân */
+.profile {
+  max-width: 850px;
+}
+
+.profile .panel {
+  padding: 30px;
+}
+
+.profile h3 {
+  font-size: 19px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 20px;
+}
+
+.profile .inline {
+  margin-bottom: 30px;
+}
+
+.profile .inline > .button,
+.profile .inline > button {
+  font-size: 12px;
+}
+
+/* 4. Hộp thoại */
+dialog {
+  color: var(--text);
+  background: white;
+
+  border: 1px solid #e4d9ef;
+  border-radius: 21px;
+
+  width: min(650px, 92vw);
+  max-width: 92vw;
+  padding: 28px 31px;
+
+  box-shadow: 0 30px 100px #37324821;
+
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+dialog::backdrop {
+  background: #3a355b62;
+  backdrop-filter: blur(8px);
+}
+
+dialog h2 {
+  font-size: 26px;
+  margin: 8px 0 20px;
+}
+
+dialog .muted {
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+dialog > div:first-child > button {
+  padding: 5px 9px;
+  font-size: 12px;
+  border-radius: 8px;
+}
+
+dialog .panel {
+  box-shadow: none;
+  background: #fdfaff;
+}
+
+dialog .notice {
+  font-size: 11px;
+}
+
+/* 5. Khôi phục mật khẩu */
+#recovery-form .primary {
+  margin-top: 14px;
+}
+
+#recovery-error {
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+/* 6. Ô tìm kiếm nhanh */
+.quick-search-title h2 {
+  font-size: 29px;
+  margin: 8px 0 23px;
+}
+
+.search-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  background: #faf7ff;
+  border: 1px solid #ded2f0;
+  border-radius: 12px;
+
+  padding: 0 14px;
+  margin: 0 0 21px;
+  color: #b3a0cc;
+}
+
+.search-input-wrap input {
+  border: 0;
+  background: transparent;
+  padding: 15px 0;
+  font-size: 14px;
+  box-shadow: none;
+}
+
+/* 7. Kết quả tìm kiếm nhanh */
+.quick-search-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 4px;
+  border-bottom: 1px solid #eee7f5;
+}
+
+.quick-search-item:hover {
+  background: #faf6ff;
+}
+
+.quick-search-item > img {
+  width: 43px;
+  height: 59px;
+  object-fit: cover;
+  border-radius: 7px;
+}
+
+.quick-search-item > span:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-right: auto;
+}
+
+.quick-search-item b {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.quick-search-item small {
+  font-size: 10px;
+}
+
+.quick-search-item .link {
+  font-size: 11px;
+  color: #b5a1cd;
+}
+
+.quick-search-item svg {
+  color: #b8a4cd;
+}
+
+#global-search-results {
+  max-height: 440px;
+  overflow-y: auto;
+  margin-bottom: 19px;
+}
+
+#global-search-results > p {
+  font-size: 11px;
+}
+
+/* 8. Thông báo nổi */
+#toast {
+  display: none;
+
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  max-width: 90vw;
+
+  background: #eee7f8;
+  border: 1px solid #ddcfed;
+  color: #9d84b6;
+
+  font-size: 12px;
+  padding: 13px 22px;
+  border-radius: 13px;
+  box-shadow: 0 15px 40px #76608720;
+
+  z-index: 40;
+}
+
+/* 9. Nút trở về đầu trang */
+#back-top {
+  position: fixed;
+  right: 23px;
+  bottom: 23px;
+
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  padding: 0;
+
+  background: white;
+  color: #b59bcc;
+  border-color: #e4d4ef;
+  box-shadow: 0 6px 20px #9c7ab017;
+
+  font-size: 22px;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(9px);
+
+  z-index: 25;
+}
+
+#back-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+/* 10. Bố cục footer */
+footer {
+  background: #f0edf6;
+  border-top: 1px solid #ebe4f3;
+  margin-top: 30px;
+  padding-top: 44px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .85fr .85fr 1.35fr;
+  gap: 42px;
+}
+
+/* 11. Thương hiệu trong footer */
+.footer-brand .logo {
+  color: #a492ba;
+  font-size: 19px;
+}
+
+.footer-brand .logo > span:not(.brand-mark),
+.footer-brand .brand-mark {
+  color: #b09bc7;
+}
+
+.footer-brand .logo small {
+  color: #c8b9d7;
+}
+
+.footer-brand p {
+  font-size: 11px;
+  line-height: 1.9;
+  color: #bbadc9;
+  margin: 19px 0 15px;
+}
+
+.footer-signature {
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  color: #c6b7d2;
+}
+
+/* 12. Tiêu đề và liên kết footer */
+.footer-grid h4 {
+  font-size: 11px;
+  color: #a18dad;
+  font-weight: 600;
+  margin: 5px 0 20px;
+}
+
+.footer-grid > div > a:not(.button) {
+  display: block;
+  font-size: 10px;
+  color: #b8a5c5;
+  margin: 9px 0;
+}
+
+/* 13. Nội dung cuối footer */
+.footer-end p {
+  font-size: 10px;
+  line-height: 1.9;
+  color: #b9a7c5;
+  margin-bottom: 17px;
+}
+
+.footer-end .primary {
+  font-size: 10px;
+  padding: 10px 14px;
+  background: #c2a9d7;
+  border-color: #c2a9d7;
+}
+
+.footer-end > small {
+  display: block;
+  font-size: 10px;
+  color: #c1afcc;
+  margin-top: 16px;
+}
+
+/* 14. Thanh cuối trang */
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+
+  border-top: 1px solid #e4d8ee;
+  margin-top: 36px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+
+  font-size: 10px;
+  color: #c3b3cf;
+}
+
+.footer-bottom > a {
+  color: #b6a0c4;
+}

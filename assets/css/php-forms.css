@@ -1,0 +1,92 @@
+/* Adapt native PHP forms to the existing Cineverse design. */
+[hidden] {
+    display: none !important;
+}
+.php-hero-slide {
+    display: contents;
+}
+.php-inline-form {
+    display: inline-block;
+    margin-left: 6px;
+}
+.php-confirm {
+    position: relative;
+}
+.php-confirm summary {
+    cursor: pointer;
+    padding: 8px 12px;
+}
+.php-seat {
+    margin: 0;
+    cursor: pointer;
+}
+.php-seat input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    cursor: pointer;
+}
+.php-seat span {
+    display: flex;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+.php-seat:has(input:checked) {
+    background: #aa90d0 !important;
+    border-color: #a186c4 !important;
+    border-bottom-color: #8d73ad !important;
+    color: #fff !important;
+}
+.php-seat:has(input:focus-visible) {
+    outline: 3px solid #8d73ad;
+    outline-offset: 3px;
+}
+.php-seat.is-taken {
+    background: #e3e4ec;
+    border-color: #dcdde6;
+    box-shadow: none;
+    color: #c5c4cf;
+    cursor: not-allowed;
+}
+.php-seat.is-taken input {
+    cursor: not-allowed;
+}
+.php-submit {
+    margin-top: 24px;
+}
+.favorite-form {
+    margin: 0;
+}
+.genre-tile,
+.mood-chip {
+    text-decoration: none;
+}
+.days > a {
+    min-width: 84px;
+    text-align: center;
+}
+.days > a.selected {
+    background: var(--gold);
+    color: #fff;
+}
+@media print {
+    .announcement,
+    .site-header,
+    footer,
+    button,
+    .ticket form,
+    .sidebar {
+        display: none !important;
+    }
+    body,
+    .panel {
+        background: #fff !important;
+        color: #111 !important;
+        box-shadow: none !important;
+    }
+}
